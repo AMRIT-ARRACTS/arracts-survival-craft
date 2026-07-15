@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.intro-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Let clicks pass through to canvas if needed */
+    background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.content-container {
+    text-align: center;
+    color: #fff;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 10px;
+    margin: 0;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: cinemanticEntrance 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.highlight {
+    color: #4CAF50;
+    text-shadow: 0 0 20px #4CAF50;
+    display: inline-block;
+    animation: spinRotate 10s linear infinite;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-top: 10px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeIn 2s ease-in-out 1.5s forwards;
+    text-transform: uppercase;
+    color: #ccc;
+}
+
+.cta-button {
+    pointer-events: auto; /* Re-enable pointer events for the button */
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: transparent;
+    border: 2px solid #4CAF50;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: slideUpFade 2s ease-out 2.5s forwards;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(76, 175, 80, 0.2);
+    transition: left 0.3s ease;
+}
+
+.cta-button:hover {
+    background: #4CAF50;
+    color: #000;
+    box-shadow: 0 0 30px rgba(76, 175, 80, 0.8);
+    transform: scale(1.05);
+}
+
+.cta-button:hover::before {
+    left: 0;
+}
+
+/* Animations */
+@keyframes cinemanticEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(1.5) translateZ(-500px);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spinRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3rem;
+        letter-spacing: 5px;
+    }
+    .subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+    .cta-button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+}
